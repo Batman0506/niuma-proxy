@@ -126,10 +126,12 @@ async function getTransactions(address, chains = EVM_CHAINS, limit = 20, cursor 
   const transactions = [];
   for (const group of (data.data || [])) {
     const txs = group.transactions || group.transactionList || [];
-    const chainIndex = group.chainIndex || '';
     
     for (const tx of txs) {
       if (tx.txStatus !== 'success') continue;
+      
+      // chainIndex 可能在多个位置
+      const chainIndex = String(tx.chainIndex || tx.chain_index || group.chainIndex || '');
       
       const fromList = tx.from || [];
       const toList = tx.to || [];
