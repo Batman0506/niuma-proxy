@@ -1,0 +1,6 @@
+name = "okx-commission-proxy"
+main = "worker.js"
+compatibility_date = "2024-01-01"
+
+[vars]
+OKX_PROJECT_ID = "Project 01"
